@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vịnh Hạ Long - Tuyến Số 2 | Hang Sửng Sốt & Đảo Ti Tốp</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        halong: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        ocean: {
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        sand: {
+                            50: '#fdfcfb',
+                            100: '#f8f5f0',
+                            200: '#efe9de',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for Flashcard 3D flip & smooth animations */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .hero-pattern {
+            background-color: #0f766e;
+            background-image: radial-gradient(at 80% 0%, rgba(14, 116, 144, 0.85) 0px, transparent 50%),
+                              radial-gradient(at 0% 50%, rgba(17, 94, 89, 0.9) 0px, transparent 50%),
+                              radial-gradient(at 80% 100%, rgba(245, 158, 11, 0.25) 0px, transparent 50%);
+        }
+        /* Hide scrollbar for clean horizontal scroll on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 antialiased selection:bg-halong-200 selection:text-halong-900">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="#tong-quan" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-halong-600 to-ocean-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg text-halong-900 block leading-none">Hạ Long Bay</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-halong-600">Tuyến Tham Quan Số 2</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-halong-700 hover:bg-halong-50 transition">Tổng quan</a>
+                    <a href="#hang-sung-sot" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-halong-700 hover:bg-halong-50 transition">Hang Sửng Sốt</a>
+                    <a href="#dao-ti-top" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-halong-700 hover:bg-halong-50 transition">Đảo Ti Tốp</a>
+                    <a href="#so-sanh" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-halong-700 hover:bg-halong-50 transition">So sánh</a>
+                    <a href="#goc-tieng-phap" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-halong-600 text-white hover:bg-halong-700 shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Góc Tiếng Pháp</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tong-quan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-halong-50 hover:text-halong-700">Tổng quan hành trình</a>
+            <a href="#hang-sung-sot" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-halong-50 hover:text-halong-700">1. Hang Sửng Sốt (Grotte de Sung Sot)</a>
+            <a href="#dao-ti-top" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-halong-50 hover:text-halong-700">2. Đảo Ti Tốp (L'île Titov)</a>
+            <a href="#so-sanh" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-halong-50 hover:text-halong-700">So sánh 2 điểm đến</a>
+            <a href="#goc-tieng-phap" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold bg-halong-600 text-white text-center mt-2">
+                <i class="fa-solid fa-language mr-1.5"></i> Góc Học Tiếng Pháp Du Lịch
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO BANNER ================= -->
+    <section id="tong-quan" class="relative pt-24 pb-16 md:pt-32 md:pb-24 hero-pattern text-white overflow-hidden">
+        <!-- Decorative SVG Waves -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0 320C240 240 480 400 720 320C960 240 1200 400 1440 320V600H0V320Z" fill="white"/>
+                <path d="M0 420C320 340 640 500 960 420C1180 365 1320 430 1440 420V600H0V420Z" fill="white" fill-opacity="0.5"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-amber-200 text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-ship"></i>
+                    <span>Itinéraire Touristique N°2 • Quảng Ninh, Việt Nam</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5">
+                    Khám Phá Vịnh Hạ Long: <br>
+                    <span class="text-teal-200">Hang Sửng Sốt & Đảo Ti Tốp</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-teal-50/90 leading-relaxed mb-8 max-w-2xl">
+                    Cẩm nang giới thiệu địa điểm du lịch song ngữ <strong>Việt – Pháp</strong> chi tiết về hai kỳ quan nổi bật nhất trên tuyến tham quan số 2 của Vịnh Hạ Long, tích hợp đầy đủ từ vựng, cấu trúc câu và bài mẫu học thuật.
+                </p>
+
+                <!-- Quick Action Buttons -->
+                <div class="flex flex-wrap gap-3 sm:gap-4">
+                    <a href="#hang-sung-sot" class="px-5 py-3.5 rounded-2xl bg-white text-halong-900 font-semibold text-sm sm:text-base shadow-lg hover:bg-teal-50 transition flex items-center gap-2">
+                        <i class="fa-solid fa-mountain-sun text-halong-600"></i>
+                        <span>Hang Sửng Sốt</span>
+                    </a>
+                    <a href="#dao-ti-top" class="px-5 py-3.5 rounded-2xl bg-halong-800/80 hover:bg-halong-800 text-white border border-white/25 font-semibold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-umbrella-beach text-amber-300"></i>
+                        <span>Đảo Ti Tốp</span>
+                    </a>
+                    <a href="#goc-tieng-phap" class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Học Tiếng Pháp (Từ vựng & Mẫu câu)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Route Summary Strip -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-6">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-anchor"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-teal-200 font-semibold">Cảng Xuất Phát</p>
+                        <p class="font-semibold text-white text-sm sm:text-base">Cảng Tuần Châu, Bãi Cháy hoặc Cảng Quốc tế Hạ Long</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-teal-300/20 text-teal-200 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-teal-200 font-semibold">Tuyến Tham Quan Số 2</p>
+                        <p class="font-semibold text-white text-sm sm:text-base">Đảo Bồ Hòn (Hang Sửng Sốt) – Đảo Ti Tốp – Hang Luồn</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-sky-300/20 text-sky-200 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-teal-200 font-semibold">Chế Độ Hiển Thị</p>
+                        <p class="font-semibold text-white text-sm sm:text-base">Song ngữ Pháp - Việt kèm Flashcard từ vựng tương tác</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTENT CONTAINER ================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-20 md:space-y-28">
+
+        <!-- ========================================================== -->
+        <!-- SECTION 1: HANG SỬNG SỐT (LA GROTTE DE SUNG SOT)            -->
+        <!-- ========================================================== -->
+        <section id="hang-sung-sot" class="scroll-mt-24">
+            <!-- Section Header & Language Switcher -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-halong-100 text-halong-800 text-xs font-bold uppercase tracking-wider mb-2">
+                        Điểm đến 01 • Tuyến số 2
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Hang Sửng Sốt <span class="text-halong-700 font-normal italic text-2xl sm:text-3xl block sm:inline">/ La grotte de Sung Sot</span>
+                    </h2>
+                    <p class="text-slate-500 mt-1 text-sm sm:text-base">Còn được gọi là <strong>Hang Surprise</strong> (La grotte de la Surprise) — Kỳ quan đá vôi giữa lòng vịnh.</p>
+                </div>
+
+                <!-- Interactive Language Mode Toggle -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-200/80 self-start md:self-auto" role="group" aria-label="Chế độ ngôn ngữ Hang Sửng Sốt">
+                    <button onclick="setLangMode('sungsot', 'bilingual')" id="btn-sungsot-bilingual" class="lang-btn-sungsot px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-halong-800 shadow-sm transition">
+                        Song ngữ
+                    </button>
+                    <button onclick="setLangMode('sungsot', 'vi')" id="btn-sungsot-vi" class="lang-btn-sungsot px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Tiếng Việt
+                    </button>
+                    <button onclick="setLangMode('sungsot', 'fr')" id="btn-sungsot-fr" class="lang-btn-sungsot px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Français
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Grid Layout for Hang Sửng Sốt -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                
+                <!-- Left Column: Visual Card & Key Facts (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Illustrated Artistic Card -->
+                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-teal-900 via-emerald-800 to-cyan-900 p-6 sm:p-8 text-white shadow-xl">
+                        <!-- Custom SVG Cave & Stalactites Illustration -->
+                        <svg class="w-full h-44 sm:h-52 rounded-2xl bg-teal-950/50 p-2 mb-6 border border-white/10" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="caveGlow" x1="200" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#2dd4bf" stop-opacity="0.4"/>
+                                    <stop offset="1" stop-color="#0f766e" stop-opacity="0.05"/>
+                                </linearGradient>
+                                <linearGradient id="waterGrad" x1="0" y1="150" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#0ea5e9" stop-opacity="0.6"/>
+                                    <stop offset="1" stop-color="#0d9488" stop-opacity="0.9"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Ambient Glow -->
+                            <ellipse cx="200" cy="110" rx="160" ry="75" fill="url(#caveGlow)"/>
+                            <!-- Cave Ceiling & Stalactites -->
+                            <path d="M0 0H400V45L375 75L355 40L325 95L295 45L265 80L240 35L210 105L185 45L155 85L125 35L95 90L65 40L35 75L0 35V0Z" fill="#134e4a"/>
+                            <path d="M20 0H380V30L355 65L325 85L295 35L265 70L210 95L155 75L95 80L35 65L20 0Z" fill="#0f766e"/>
+                            <!-- Stalagmites rising from bottom -->
+                            <path d="M40 165L60 110L80 165H40Z" fill="#115e59"/>
+                            <path d="M310 165L335 100L360 165H310Z" fill="#115e59"/>
+                            <path d="M160 165L175 125L190 165H160Z" fill="#14b8a6" fill-opacity="0.5"/>
+                            <!-- Sunbeam -->
+                            <polygon points="180,0 230,0 280,165 130,165" fill="#fef08a" fill-opacity="0.12"/>
+                            <!-- Water -->
+                            <rect x="0" y="160" width="400" height="40" fill="url(#waterGrad)"/>
+                            <path d="M30 175Q80 170 130 175T230 175T330 175" stroke="#99f6e4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        </svg>
+
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-location-dot mr-1"></i> Vị trí</div>
+                                <div class="font-bold text-sm sm:text-base">Đảo Bồ Hòn</div>
+                                <div class="text-xs text-teal-100/80">Île de Bo Hon, Hạ Long</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-regular fa-clock mr-1"></i> Thời lượng</div>
+                                <div class="font-bold text-sm sm:text-base">45 – 60 phút</div>
+                                <div class="text-xs text-teal-100/80">Tham quan & khám phá</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-ferry mr-1"></i> Khởi hành</div>
+                                <div class="font-bold text-sm sm:text-base">Cảng Tuần Châu</div>
+                                <div class="text-xs text-teal-100/80">Hoặc Cảng QT Hạ Long</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-map-signs mr-1"></i> Tuyến số 2</div>
+                                <div class="font-bold text-sm sm:text-base">Vài chục phút</div>
+                                <div class="text-xs text-teal-100/80">Cùng Ti Tốp & Hang Luồn</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visitor Tips Card -->
+                    <div class="bg-amber-50 border border-amber-200/80 rounded-3xl p-6 shadow-sm">
+                        <h3 class="font-bold text-amber-900 flex items-center gap-2 text-lg mb-3">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>Lưu ý quan trọng cho du khách</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-amber-950/90">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-shoe-prints text-amber-600 mt-1"></i>
+                                <span><strong>Mang giày thoải mái:</strong> Hành trình khám phá trên đảo và trong hang có nhiều bậc thang đá (plusieurs escaliers).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-hand-sparkles text-amber-600 mt-1"></i>
+                                <span><strong>Không chạm vào khối đá:</strong> Tránh chạm tay vào nhũ đá, măng đá tự nhiên để giữ nguyên vẻ đẹp nguyên sơ.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-leaf text-amber-600 mt-1"></i>
+                                <span><strong>Bảo vệ môi trường:</strong> Giữ gìn vệ sinh chung và bảo tồn kỳ quan thiên nhiên vịnh Hạ Long.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Highlights & Bilingual Reading Passage (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Feature Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-halong-100 text-halong-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-dungeon text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Khoang hang rộng lớn</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Không gian bên trong hùng vĩ với những vòm đá cao vút đầy choáng ngợp.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-icicles text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Nhũ đá & Măng đá kỳ ảo</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Cấu trúc đá vôi (formations calcaires) mang hình thù độc đáo, đáng kinh ngạc.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-camera-retro text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Tham quan & Lịch sử</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Chụp ảnh lưu niệm và nghe hướng dẫn viên thuyết minh về lịch sử hang.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bilingual Text Reader Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-book-open-reader text-halong-600"></i>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Bài giới thiệu chi tiết (Texte & Traduction)</span>
+                            </div>
+                            <span class="text-xs font-medium text-slate-500 hidden sm:inline">Bám sát tài liệu gốc</span>
+                        </div>
+
+                        <div id="grid-sungsot" class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                            <!-- French Column -->
+                            <div id="col-sungsot-fr" class="p-6 space-y-4 bg-halong-50/30">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 text-xs font-bold">
+                                    <span>🇫🇷 Texte en français</span>
+                                </div>
+                                <div class="space-y-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                                    <p>La grotte de Sung Sot, également appelée la grotte de la Surprise, est l'une des attractions touristiques les plus célèbres de la baie d'Ha Long, dans la province de Quang Ninh, au Vietnam. Elle se situe sur l'île de Bo Hon, au cœur de la baie.</p>
+                                    <p>Pour visiter cette grotte, les touristes peuvent prendre un bateau de croisière au port de Tuan Chau ou au port international de Ha Long. Ils suivent le deuxième itinéraire touristique de la baie, qui comprend également l'île de Ti Top et la grotte de Luon. Le trajet en bateau dure quelques dizaines de minutes, selon le port de départ. À leur arrivée sur l'île de Bo Hon, ils continuent à pied pour explorer la grotte.</p>
+                                    <p>La grotte est célèbre pour ses immenses salles et ses magnifiques formations calcaires. À l'intérieur, les visiteurs peuvent admirer de nombreuses stalactites et stalagmites aux formes originales et surprenantes. Ils peuvent également prendre des photos et découvrir son histoire grâce aux explications d'un guide touristique.</p>
+                                    <p>La visite de la grotte dure généralement entre 45 minutes et une heure. Il est conseillé de porter des chaussures confortables, car le parcours comprend plusieurs escaliers. Les visiteurs doivent éviter de toucher les formations rocheuses et veiller à préserver l'environnement.</p>
+                                    <p>Grâce à ses paysages impressionnants et à ses formations naturelles uniques, la grotte de Sung Sot est une destination incontournable pour découvrir la beauté de la baie d'Ha Long.</p>
+                                </div>
+                            </div>
+
+                            <!-- Vietnamese Column -->
+                            <div id="col-sungsot-vi" class="p-6 space-y-4">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                    <span>🇻🇳 Bản dịch tiếng Việt</span>
+                                </div>
+                                <div class="space-y-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                    <p>Hang Sửng Sốt, còn được gọi là Hang Surprise, là một trong những điểm tham quan du lịch nổi tiếng nhất của Vịnh Hạ Long, thuộc tỉnh Quảng Ninh, Việt Nam. Hang nằm trên đảo Bồ Hòn, giữa lòng vịnh.</p>
+                                    <p>Để tham quan hang, du khách có thể đi tàu du lịch từ cảng Tuần Châu hoặc cảng tàu khách quốc tế Hạ Long. Họ đi theo tuyến tham quan số 2 của vịnh, bao gồm cả đảo Ti Tốp và Hang Luồn. Thời gian di chuyển bằng tàu kéo dài vài chục phút, tùy thuộc vào cảng xuất phát. Khi đến đảo Bồ Hòn, du khách tiếp tục đi bộ để khám phá hang.</p>
+                                    <p>Hang nổi tiếng với những khoang hang rộng lớn và các cấu trúc đá vôi tuyệt đẹp. Bên trong, du khách có thể chiêm ngưỡng nhiều nhũ đá và măng đá với hình thù độc đáo, đáng kinh ngạc. Họ cũng có thể chụp ảnh và tìm hiểu về lịch sử của hang thông qua lời giới thiệu của hướng dẫn viên.</p>
+                                    <p>Chuyến tham quan hang thường kéo dài từ 45 phút đến một giờ. Du khách được khuyên nên mang giày thoải mái vì hành trình có nhiều bậc thang. Ngoài ra, cần tránh chạm vào các khối đá và chú ý bảo vệ môi trường.</p>
+                                    <p>Với cảnh quan ấn tượng và những cấu trúc tự nhiên độc đáo, Hang Sửng Sốt là một điểm đến không thể bỏ qua để khám phá vẻ đẹp của Vịnh Hạ Long.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECTION 2: ĐẢO TI TỐP (L'ÎLE TITOV)                        -->
+        <!-- ========================================================== -->
+        <section id="dao-ti-top" class="scroll-mt-24">
+            <!-- Section Header & Language Switcher -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider mb-2">
+                        Điểm đến 02 • Tuyến số 2
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+                        Đảo Ti Tốp <span class="text-ocean-800 font-normal italic text-2xl sm:text-3xl block sm:inline">/ L'île Titov (L'île de Titov)</span>
+                    </h2>
+                    <p class="text-slate-500 mt-1 text-sm sm:text-base">Hòn đảo ngọc với bãi cát trắng mịn, làn nước trong xanh và đài quan sát toàn cảnh Vịnh Hạ Long.</p>
+                </div>
+
+                <!-- Interactive Language Mode Toggle -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-200/80 self-start md:self-auto" role="group" aria-label="Chế độ ngôn ngữ Đảo Ti Tốp">
+                    <button onclick="setLangMode('titov', 'bilingual')" id="btn-titov-bilingual" class="lang-btn-titov px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-ocean-800 shadow-sm transition">
+                        Song ngữ
+                    </button>
+                    <button onclick="setLangMode('titov', 'vi')" id="btn-titov-vi" class="lang-btn-titov px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Tiếng Việt
+                    </button>
+                    <button onclick="setLangMode('titov', 'fr')" id="btn-titov-fr" class="lang-btn-titov px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Français
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Grid Layout for Đảo Ti Tốp -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                
+                <!-- Left Column: Visual Card & History Note (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Illustrated Artistic Card -->
+                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-sky-800 via-cyan-700 to-teal-700 p-6 sm:p-8 text-white shadow-xl">
+                        <!-- Custom SVG Ti Top Island & Beach Illustration -->
+                        <svg class="w-full h-44 sm:h-52 rounded-2xl bg-sky-900/40 p-2 mb-6 border border-white/10" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Sky Sun -->
+                            <circle cx="320" cy="45" r="24" fill="#fde047" fill-opacity="0.85"/>
+                            <circle cx="320" cy="45" r="36" fill="#fde047" fill-opacity="0.2"/>
+                            <!-- Distant Karst Mountains -->
+                            <path d="M20 135L55 80L90 135H20Z" fill="#0f766e" opacity="0.5"/>
+                            <path d="M290 135L330 70L370 135H290Z" fill="#0f766e" opacity="0.5"/>
+                            <!-- Main Ti Top Peak & Belvedere -->
+                            <path d="M80 145C110 75 145 45 180 45C215 45 250 85 295 145H80Z" fill="#047857"/>
+                            <path d="M135 145C155 95 170 65 185 65C200 65 225 100 255 145H135Z" fill="#059669"/>
+                            <!-- Belvedere Pavilion on Summit -->
+                            <rect x="172" y="34" width="16" height="11" fill="#fef3c7"/>
+                            <polygon points="168,34 180,24 192,34" fill="#f59e0b"/>
+                            <!-- White Crescent Beach -->
+                            <path d="M90 145Q190 132 290 145Q240 162 140 160Q110 155 90 145Z" fill="#fef9c3"/>
+                            <!-- Turquoise Sea -->
+                            <rect x="0" y="152" width="400" height="48" fill="#0284c7" fill-opacity="0.75"/>
+                            <path d="M40 168Q110 162 180 168T320 168" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M70 182Q150 176 230 182T360 182" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                        </svg>
+
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-compass mr-1"></i> Khoảng cách</div>
+                                <div class="font-bold text-sm sm:text-base">Cách Bãi Cháy 7–8 km</div>
+                                <div class="text-xs text-sky-100/80">Trung tâm Vịnh Hạ Long</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-ship mr-1"></i> Di chuyển</div>
+                                <div class="font-bold text-sm sm:text-base">1 – 1,5 giờ đi tàu</div>
+                                <div class="text-xs text-sky-100/80">Từ Bãi Cháy / Tuần Châu</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-stairs mr-1"></i> Đỉnh ngắm cảnh</div>
+                                <div class="font-bold text-sm sm:text-base">400 – 450 bậc thang</div>
+                                <div class="text-xs text-sky-100/80">Lên đài quan sát (Belvédère)</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/10">
+                                <div class="text-amber-300 text-xs font-semibold uppercase mb-1"><i class="fa-solid fa-water-ladder mr-1"></i> Trải nghiệm</div>
+                                <div class="font-bold text-sm sm:text-base">Tắm biển & Kayak</div>
+                                <div class="text-xs text-sky-100/80">Cát trắng, nước trong xanh</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historical Origin Card -->
+                    <div class="bg-sky-50 border border-sky-200/80 rounded-3xl p-6 shadow-sm">
+                        <h3 class="font-bold text-ocean-900 flex items-center gap-2 text-lg mb-2.5">
+                            <i class="fa-solid fa-landmark text-sky-600"></i>
+                            <span>Dấu ấn lịch sử năm 1962</span>
+                        </h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Năm <strong>1962</strong>, Chủ tịch Hồ Chí Minh đã đặt tên cho hòn đảo này theo tên nhà du hành vũ trụ Liên Xô <strong>Gherman Stepanovich Titov</strong> nhân chuyến thăm của ông tới Vịnh Hạ Long, ghi dấu tình hữu nghị bền chặt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Highlights & Bilingual Reading Passage (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Feature Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-umbrella-beach text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Bãi cát trắng & Biển xanh</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Thư giãn trên bãi cát mịn, tắm biển và tận hưởng làn nước trong vắt.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-halong-100 text-halong-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-binoculars text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Chinh phục đỉnh Ti Tốp</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Leo 400–450 bậc thang lên đài quan sát để thu trọn toàn cảnh vịnh (vue panoramique).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-person-swimming text-lg"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Chèo Kayak & Chụp ảnh</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Trải nghiệm chèo thuyền kayak quanh chân đảo và lưu giữ những bức ảnh đẹp.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bilingual Text Reader Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-book-open-reader text-ocean-800"></i>
+                                <span class="font-bold text-slate-800 text-sm sm:text-base">Bài giới thiệu chi tiết (Texte & Traduction)</span>
+                            </div>
+                            <span class="text-xs font-medium text-slate-500 hidden sm:inline">Bám sát tài liệu gốc</span>
+                        </div>
+
+                        <div id="grid-titov" class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                            <!-- French Column -->
+                            <div id="col-titov-fr" class="p-6 space-y-4 bg-sky-50/30">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 text-xs font-bold">
+                                    <span>🇫🇷 Texte en français</span>
+                                </div>
+                                <div class="space-y-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                                    <p>L’île Titov, aussi appelée l’île de Titov, est une petite île située au centre de la baie d’Ha Long, dans la province de Quang Ninh. Elle se trouve à environ sept ou huit kilomètres du port de Bai Chay et fait partie de la deuxième route touristique de la baie. En 1962, le président Ho Chi Minh lui a donné le nom de Gherman Stepanovich Titov, un cosmonaute soviétique. Cette île est célèbre pour sa plage, son sable blanc et l’eau claire de la mer.</p>
+                                    <p>Les visiteurs peuvent se baigner et se détendre sur la plage. Ils peuvent aussi faire de la randonnée et monter au sommet en empruntant environ 400 à 450 marches. Là-haut, il y a un beau point de vue : on peut admirer le paysage, profiter d’une vue panoramique sur la baie et prendre des photos. Enfin, on peut faire du kayak ou se reposer. Pour visiter l’île, il faut prendre un bateau ou une croisière depuis le port de Bai Chay ou de Tuan Chau. Le trajet depuis la ville de Ha Long dure environ une heure à une heure et demie.</p>
+                                </div>
+                            </div>
+
+                            <!-- Vietnamese Column -->
+                            <div id="col-titov-vi" class="p-6 space-y-4">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                    <span>🇻🇳 Bản dịch tiếng Việt</span>
+                                </div>
+                                <div class="space-y-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                    <p>Đảo Ti Tốp, còn được gọi là đảo Titov, là một hòn đảo nhỏ nằm ở trung tâm vịnh Hạ Long, thuộc tỉnh Quảng Ninh. Đảo cách cảng Bãi Cháy khoảng 7–8 km và nằm trên tuyến tham quan số 2 của vịnh. Năm 1962, Chủ tịch Hồ Chí Minh đã đặt tên đảo theo tên nhà du hành vũ trụ Liên Xô Gherman Stepanovich Titov. Hòn đảo nổi tiếng với bãi biển, bãi cát trắng và làn nước biển trong xanh.</p>
+                                    <p>Du khách có thể tắm biển và thư giãn trên bãi biển. Họ cũng có thể đi bộ leo núi và lên đỉnh đảo bằng cách đi khoảng 400–450 bậc thang. Trên đó có một điểm ngắm cảnh đẹp, nơi mọi người có thể chiêm ngưỡng phong cảnh, ngắm nhìn toàn cảnh vịnh và chụp ảnh. Cuối cùng, du khách có thể chèo thuyền kayak hoặc nghỉ ngơi. Để tham quan đảo, cần đi tàu hoặc du thuyền từ cảng Bãi Cháy hoặc Tuần Châu. Thời gian di chuyển từ thành phố Hạ Long đến đảo mất khoảng 1–1,5 giờ.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECTION 3: TÓM TẮT & SO SÁNH NHANH 2 ĐIỂM ĐẾN              -->
+        <!-- ========================================================== -->
+        <section id="so-sanh" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2">
+                    Tổng hợp hành trình
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">So Sánh Nhanh 2 Điểm Đến</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">Hai trải nghiệm bổ trợ hoàn hảo trong cùng một hành trình khám phá Tuyến số 2 Vịnh Hạ Long.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-sm">
+                                <th class="py-4 px-6 font-semibold w-1/4">Tiêu chí</th>
+                                <th class="py-4 px-6 font-semibold w-[37.5%] bg-halong-800">
+                                    <i class="fa-solid fa-mountain-sun text-teal-300 mr-2"></i>Hang Sửng Sốt (La grotte de Sung Sot)
+                                </th>
+                                <th class="py-4 px-6 font-semibold w-[37.5%] bg-ocean-800">
+                                    <i class="fa-solid fa-umbrella-beach text-amber-300 mr-2"></i>Đảo Ti Tốp (L'île Titov)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-slate-800">Vị trí địa lý</td>
+                                <td class="py-4 px-6 text-slate-700">Trên <strong>đảo Bồ Hòn</strong>, giữa lòng Vịnh Hạ Long, Quảng Ninh.</td>
+                                <td class="py-4 px-6 text-slate-700">Trung tâm Vịnh Hạ Long, cách cảng Bãi Cháy khoảng <strong>7–8 km</strong>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-slate-800">Cách di chuyển</td>
+                                <td class="py-4 px-6 text-slate-700">Tàu du lịch từ cảng <strong>Tuần Châu</strong> hoặc <strong>Cảng QT Hạ Long</strong> (vài chục phút), sau đó đi bộ lên hang.</td>
+                                <td class="py-4 px-6 text-slate-700">Tàu hoặc du thuyền từ cảng <strong>Bãi Cháy</strong> hoặc <strong>Tuần Châu</strong> (khoảng <strong>1 – 1,5 giờ</strong>).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-slate-800">Đặc trưng nổi bật</td>
+                                <td class="py-4 px-6 text-slate-700">Khoang hang rộng lớn (salles immenses), hệ thống nhũ đá và măng đá kỳ ảo.</td>
+                                <td class="py-4 px-6 text-slate-700">Bãi biển hình vầng trăng cát trắng, nước trong xanh, đài quan sát trên đỉnh đảo.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-slate-800">Hoạt động chính</td>
+                                <td class="py-4 px-6 text-slate-700">Khám phá hang động, chiêm ngưỡng nhũ đá, chụp ảnh, nghe hướng dẫn viên kể chuyện lịch sử.</td>
+                                <td class="py-4 px-6 text-slate-700">Tắm biển, thư giãn trên bãi cát, leo <strong>400–450 bậc thang</strong> ngắm toàn cảnh vịnh, chèo kayak.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="py-4 px-6 font-bold text-slate-800">Thời gian & Lưu ý</td>
+                                <td class="py-4 px-6 text-slate-700">Tham quan <strong>45–60 phút</strong>. Mang giày thoải mái, không chạm tay vào khối đá, bảo vệ môi trường.</td>
+                                <td class="py-4 px-6 text-slate-700">Mang đồ bơi, giày leo bậc thang, chuẩn bị máy ảnh để chụp toàn cảnh từ đỉnh (belvédère).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- SECTION 4: GÓC HỌC TIẾNG PHÁP DU LỊCH (INTERACTIVE HUB)    -->
+        <!-- ========================================================== -->
+        <section id="goc-tieng-phap" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-slate-900 via-halong-900 to-ocean-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl">
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Coin d'apprentissage du français</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold">Góc Học Tiếng Pháp Du Lịch</h2>
+                        <p class="text-teal-100/85 mt-2 text-sm sm:text-base max-w-2xl">
+                            Tổng hợp toàn bộ từ vựng chuyên đề, cấu trúc câu giao tiếp/viết luận và dàn ý chuẩn từ hai tài liệu về <strong>Hang Sửng Sốt</strong> & <strong>Đảo Ti Tốp</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Topic Selector Tabs -->
+                    <div class="flex p-1.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 self-start">
+                        <button onclick="switchFrenchTopic('sungsot')" id="tab-fr-sungsot" class="px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-900 shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                            <span>Hang Sửng Sốt (22 từ)</span>
+                        </button>
+                        <button onclick="switchFrenchTopic('titov')" id="tab-fr-titov" class="px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white/80 hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-umbrella-beach"></i>
+                            <span>Đảo Ti Tốp (15 từ)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-navigation for Learning Modules -->
+                <div class="flex flex-wrap items-center justify-between gap-4 my-6">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchFrenchSubTab('vocab')" id="subtab-vocab" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-halong-900 shadow transition">
+                            <i class="fa-solid fa-clone mr-1.5"></i>1. Từ vựng (Flashcards)
+                        </button>
+                        <button onclick="switchFrenchSubTab('structures')" id="subtab-structures" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">
+                            <i class="fa-solid fa-pen-nib mr-1.5"></i>2. Cấu trúc câu
+                        </button>
+                        <button onclick="switchFrenchSubTab('outline')" id="subtab-outline" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">
+                            <i class="fa-solid fa-list-ol mr-1.5"></i>3. Dàn ý bài viết
+                        </button>
+                    </div>
+
+                    <!-- Search input for Vocabulary -->
+                    <div id="vocab-search-wrapper" class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-200/70 text-xs"></i>
+                        <input type="text" id="vocab-search" oninput="renderVocabCards()" placeholder="Tìm từ tiếng Pháp hoặc Việt..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-teal-200/60 focus:outline-none focus:border-amber-300">
+                    </div>
+                </div>
+
+                <!-- MODULE 1: VOCABULARY FLASHCARDS -->
+                <div id="module-vocab" class="space-y-4">
+                    <div class="flex items-center justify-between text-xs text-teal-200/80">
+                        <span><i class="fa-solid fa-hand-pointer mr-1"></i> Nhấn vào từng thẻ để lật xem nghĩa tiếng Việt</span>
+                        <button onclick="flipAllCards()" class="underline hover:text-amber-300 font-medium">Lật tất cả thẻ</button>
+                    </div>
+                    <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- MODULE 2: SENTENCE STRUCTURES -->
+                <div id="module-structures" class="hidden space-y-4">
+                    <div id="structures-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- MODULE 3: OUTLINE (DÀN Ý) -->
+                <div id="module-outline" class="hidden">
+                    <div id="outline-container" class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 text-white">
+                <i class="fa-solid fa-compass text-halong-500 text-xl"></i>
+                <span class="font-serif font-bold text-lg">Vịnh Hạ Long – Tuyến Số 2</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                Tổng hợp từ tài liệu giới thiệu <strong>Hang Sửng Sốt</strong> & <strong>Đảo Ti Tốp</strong> (Song ngữ Việt – Pháp).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT DATA & LOGIC ================= -->
+    <script>
+        // --- 1. DATA REPOSITORY (100% faithful to user's Word files) ---
+        const learningData = {
+            sungsot: {
+                title: "Hang Sửng Sốt (La grotte de Sung Sot)",
+                vocab: [
+                    { fr: "une grotte", vi: "Hang động", type: "Danh từ" },
+                    { fr: "une baie", vi: "Vịnh", type: "Danh từ" },
+                    { fr: "une île", vi: "Hòn đảo", type: "Danh từ" },
+                    { fr: "une attraction touristique", vi: "Điểm tham quan du lịch", type: "Danh từ" },
+                    { fr: "une merveille naturelle", vi: "Kỳ quan thiên nhiên", type: "Danh từ" },
+                    { fr: "une formation calcaire", vi: "Cấu trúc đá vôi", type: "Danh từ" },
+                    { fr: "une stalactite", vi: "Nhũ đá", type: "Danh từ" },
+                    { fr: "une stalagmite", vi: "Măng đá", type: "Danh từ" },
+                    { fr: "une salle immense", vi: "Khoang hang rộng lớn", type: "Danh từ" },
+                    { fr: "un paysage spectaculaire", vi: "Cảnh quan ngoạn mục", type: "Danh từ" },
+                    { fr: "une croisière", vi: "Chuyến du thuyền", type: "Danh từ" },
+                    { fr: "un bateau touristique", vi: "Tàu du lịch", type: "Danh từ" },
+                    { fr: "un itinéraire touristique", vi: "Tuyến tham quan du lịch", type: "Danh từ" },
+                    { fr: "un escalier", vi: "Cầu thang", type: "Danh từ" },
+                    { fr: "un guide touristique", vi: "Hướng dẫn viên du lịch", type: "Danh từ" },
+                    { fr: "explorer", vi: "Khám phá", type: "Động từ" },
+                    { fr: "admirer", vi: "Chiêm ngưỡng", type: "Động từ" },
+                    { fr: "découvrir", vi: "Khám phá, tìm hiểu", type: "Động từ" },
+                    { fr: "préserver", vi: "Bảo tồn", type: "Động từ" },
+                    { fr: "impressionnant(e)", vi: "Ấn tượng, ngoạn mục", type: "Tính từ" },
+                    { fr: "mystérieux / mystérieuse", vi: "Huyền bí", type: "Tính từ" },
+                    { fr: "spectaculaire", vi: "Đẹp ngoạn mục", type: "Tính từ" }
+                ],
+                structures: [
+                    {
+                        formula: "[Nom du lieu] se situe à / sur / dans...",
+                        meaning: "[Tên địa điểm] nằm ở...",
+                        exampleFr: "La grotte de Sung Sot se situe sur l'île de Bo Hon, dans la baie d'Ha Long.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "[Nom du lieu] est célèbre pour + nom.",
+                        meaning: "[Địa điểm] nổi tiếng với...",
+                        exampleFr: "La grotte est célèbre pour ses magnifiques formations calcaires.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "Pour y accéder, on peut prendre + moyen de transport.",
+                        meaning: "Để đến đó, người ta có thể sử dụng...",
+                        exampleFr: "Pour y accéder, on peut prendre un bateau de croisière depuis le port de Tuan Chau.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "Le trajet dure environ + durée.",
+                        meaning: "Chuyến đi kéo dài khoảng...",
+                        exampleFr: "Le trajet en bateau dure quelques dizaines de minutes, selon le port de départ.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "Les visiteurs peuvent + infinitif.",
+                        meaning: "Du khách có thể...",
+                        exampleFr: "Les visiteurs peuvent explorer la grotte et admirer les stalactites.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "L'un des aspects les plus remarquables de... est...",
+                        meaning: "Một trong những điểm nổi bật nhất của... là...",
+                        exampleFr: "L'un des aspects les plus remarquables de cette grotte est son immense espace intérieur.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "Il est conseillé de + infinitif.",
+                        meaning: "Du khách được khuyên nên...",
+                        exampleFr: "Il est conseillé de porter des chaussures confortables.",
+                        exampleVi: ""
+                    },
+                    {
+                        formula: "Si vous visitez..., ne manquez pas de + infinitif.",
+                        meaning: "Nếu đến thăm..., đừng bỏ lỡ cơ hội...",
+                        exampleFr: "Si vous visitez la baie d'Ha Long, ne manquez pas de découvrir la grotte de Sung Sot.",
+                        exampleVi: ""
+                    }
+                ],
+                outline: [
+                    { part: "Introduction", content: "Giới thiệu tên địa danh, vị trí địa lý và mức độ nổi tiếng." },
+                    { part: "Développement (Ý 1)", content: "Cách di chuyển: cảng xuất phát, phương tiện, tuyến tham quan và thời gian di chuyển." },
+                    { part: "Développement (Ý 2)", content: "Đặc điểm nổi bật: cảnh quan, cấu trúc hang động và nét độc đáo." },
+                    { part: "Développement (Ý 3)", content: "Hoạt động: tham quan, chụp ảnh, ngắm nhũ đá, tìm hiểu lịch sử." },
+                    { part: "Conclusion", content: "Thời gian tham quan, một số lưu ý và đánh giá sức hấp dẫn của địa điểm." }
+                ]
+            },
+            titov: {
+                title: "Đảo Ti Tốp (L'île Titov)",
+                vocab: [
+                    { fr: "L'île Titov / L'île de Titov (n.f.)", vi: "Đảo Ti Tốp", type: "Danh từ" },
+                    { fr: "La baie d'Ha Long (n.f.)", vi: "Vịnh Hạ Long", type: "Danh từ" },
+                    { fr: "L'île (n.f.)", vi: "Hòn đảo", type: "Danh từ" },
+                    { fr: "La plage (n.f.)", vi: "Bãi biển", type: "Danh từ" },
+                    { fr: "Le sable (n.m.)", vi: "Cát", type: "Danh từ" },
+                    { fr: "L'eau (n.f.) / La mer (n.f.)", vi: "Nước / Biển", type: "Danh từ" },
+                    { fr: "Le point de vue / Le belvédère (n.m.)", vi: "Điểm ngắm cảnh / Đài quan sát", type: "Danh từ" },
+                    { fr: "Le sommet (n.m.)", vi: "Đỉnh (núi/đồi)", type: "Danh từ" },
+                    { fr: "Les marches / L'escalier (n.m.)", vi: "Các bậc thang / Cầu thang", type: "Danh từ" },
+                    { fr: "Le bateau / La croisière (n.m. / n.f.)", vi: "Tàu / Chuyến du ngoạn trên biển", type: "Danh từ" },
+                    { fr: "Nager / Se baigner (v.)", vi: "Bơi lội / Tắm biển", type: "Động từ" },
+                    { fr: "Faire de la randonnée / Monter au sommet (v.)", vi: "Leo núi / Đi bộ lên đỉnh", type: "Động từ" },
+                    { fr: "Prendre des photos (v.)", vi: "Chụp ảnh", type: "Động từ" },
+                    { fr: "Admirer le paysage / la vue panoramique (v.)", vi: "Ngắm cảnh / Ngắm toàn cảnh", type: "Động từ" },
+                    { fr: "Se détendre / Se reposer (v.)", vi: "Thư giãn / Nghỉ ngơi", type: "Động từ" }
+                ],
+                structures: [
+                    {
+                        formula: "L'île Titov se trouve dans + [địa điểm] + et on y va en + [phương tiện].",
+                        meaning: "Đảo Ti Tốp nằm ở... và người ta đến đó bằng...",
+                        exampleFr: "L'île Titov se trouve dans la baie d'Ha Long et on y va en bateau.",
+                        exampleVi: "Đảo Ti Tốp nằm trong vịnh Hạ Long và người ta đến đó bằng tàu."
+                    },
+                    {
+                        formula: "Pendant notre croisière, nous allons visiter + [địa điểm].",
+                        meaning: "Trong chuyến du ngoạn, chúng tôi sẽ tham quan...",
+                        exampleFr: "Pendant notre croisière, nous allons visiter l'île de Titov.",
+                        exampleVi: "Trong chuyến du ngoạn trên vịnh, chúng tôi sẽ tham quan đảo Ti Tốp."
+                    },
+                    {
+                        formula: "Sur cette île, on peut + [hoạt động 1] + ou + [hoạt động 2].",
+                        meaning: "Trên hòn đảo này, người ta có thể... hoặc...",
+                        exampleFr: "Sur cette île, on peut se baigner sur la plage ou monter au sommet.",
+                        exampleVi: "Trên hòn đảo này, người ta có thể tắm biển trên bãi cát hoặc leo lên đỉnh."
+                    },
+                    {
+                        formula: "C'est un endroit idéal pour + [động từ nguyên thể].",
+                        meaning: "Đây là một nơi lý tưởng để...",
+                        exampleFr: "C'est un endroit idéal pour se détendre et prendre des photos.",
+                        exampleVi: "Đây là một nơi lý tưởng để thư giãn và chụp ảnh."
+                    },
+                    {
+                        formula: "Il faut monter + [số lượng] + marches pour arriver à + [địa điểm].",
+                        meaning: "Phải leo... bậc thang để đến được...",
+                        exampleFr: "Il faut monter environ 400 marches pour arriver au belvédère.",
+                        exampleVi: "Phải leo khoảng 400 bậc thang để đến được đài quan sát."
+                    },
+                    {
+                        formula: "Depuis le sommet, on peut admirer + [cảnh vật].",
+                        meaning: "Từ trên đỉnh, ta có thể chiêm ngưỡng...",
+                        exampleFr: "Depuis le sommet, on peut admirer la vue panoramique sur la mer.",
+                        exampleVi: "Từ trên đỉnh, ta có thể chiêm ngưỡng toàn cảnh vùng biển."
+                    }
+                ],
+                outline: [
+                    { part: "1. Introduction", content: "Présentation générale de l’île de Ti Tốp. (Giới thiệu chung về đảo Ti Tốp)" },
+                    { part: "2. Développement", content: "• Situation géographique et origine du nom de l’île. (Vị trí địa lý & nguồn gốc tên gọi)\n• Caractéristiques du paysage naturel et activités touristiques. (Đặc điểm cảnh quan & hoạt động du lịch)\n• Moyens de transport et durée du trajet pour se rendre sur l’île. (Phương tiện & thời gian di chuyển)" },
+                    { part: "3. Conclusion", content: "Affirmer la beauté et l’attrait touristique de l’île de Ti Tốp. (Khẳng định vẻ đẹp và sức hút du lịch của đảo)" }
+                ]
+            }
+        };
+
+        // --- 2. STATE MANAGEMENT ---
+        let currentFrenchTopic = 'sungsot';
+        let currentSubTab = 'vocab';
+        let allFlipped = false;
+
+        // --- 3. MOBILE MENU TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 4. BILINGUAL TEXT MODE SWITCHER ---
+        function setLangMode(place, mode) {
+            const grid = document.getElementById(`grid-${place}`);
+            const colFr = document.getElementById(`col-${place}-fr`);
+            const colVi = document.getElementById(`col-${place}-vi`);
+            const buttons = document.querySelectorAll(`.lang-btn-${place}`);
+
+            // Update button active styles
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-halong-800', 'text-ocean-800', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-${place}-${mode}`);
+            activeBtn.classList.remove('text-slate-600');
+            activeBtn.classList.add('bg-white', place === 'sungsot' ? 'text-halong-800' : 'text-ocean-800', 'shadow-sm');
+
+            // Toggle visibility
+            if (mode === 'bilingual') {
+                grid.classList.add('md:grid-cols-2');
+                colFr.classList.remove('hidden');
+                colVi.classList.remove('hidden');
+            } else if (mode === 'fr') {
+                grid.classList.remove('md:grid-cols-2');
+                colFr.classList.remove('hidden');
+                colVi.classList.add('hidden');
+            } else if (mode === 'vi') {
+                grid.classList.remove('md:grid-cols-2');
+                colFr.classList.add('hidden');
+                colVi.classList.remove('hidden');
+            }
+        }
+
+        // --- 5. FRENCH LEARNING HUB LOGIC ---
+        function switchFrenchTopic(topic) {
+            currentFrenchTopic = topic;
+            allFlipped = false;
+
+            const btnSungSot = document.getElementById('tab-fr-sungsot');
+            const btnTitov = document.getElementById('tab-fr-titov');
+
+            if (topic === 'sungsot') {
+                btnSungSot.className = "px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-900 shadow-md transition flex items-center gap-2";
+                btnTitov.className = "px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white/80 hover:text-white transition flex items-center gap-2";
+            } else {
+                btnTitov.className = "px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-900 shadow-md transition flex items-center gap-2";
+                btnSungSot.className = "px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white/80 hover:text-white transition flex items-center gap-2";
+            }
+
+            renderVocabCards();
+            renderStructures();
+            renderOutline();
+        }
+
+        function switchFrenchSubTab(subTab) {
+            currentSubTab = subTab;
+            const tabs = ['vocab', 'structures', 'outline'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`subtab-${t}`);
+                const mod = document.getElementById(`module-${t}`);
+                if (t === subTab) {
+                    btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-halong-900 shadow transition";
+                    mod.classList.remove('hidden');
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition";
+                    mod.classList.add('hidden');
+                }
+            });
+
+            // Show search only on vocab tab
+            const searchWrapper = document.getElementById('vocab-search-wrapper');
+            if (subTab === 'vocab') {
+                searchWrapper.classList.remove('hidden');
+            } else {
+                searchWrapper.classList.add('hidden');
+            }
+        }
+
+        function renderVocabCards() {
+            const container = document.getElementById('vocab-grid');
+            const query = document.getElementById('vocab-search').value.toLowerCase().trim();
+            const list = learningData[currentFrenchTopic].vocab.filter(item =>
+                item.fr.toLowerCase().includes(query) || item.vi.toLowerCase().includes(query)
+            );
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-teal-200/80 text-sm">Không tìm thấy từ vựng phù hợp với "${query}".</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((item, idx) => {
+                const badgeColor = item.type === 'Động từ' ? 'bg-amber-400/20 text-amber-200' :
+                                   item.type === 'Tính từ' ? 'bg-pink-400/20 text-pink-200' :
+                                   'bg-teal-400/20 text-teal-200';
+                return `
+                <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="cursor-pointer perspective-1000 h-36 select-none group">
+                    <div class="card-inner relative w-full h-full transition-transform duration-500 transform-style-3d ${allFlipped ? 'rotate-y-180' : ''}">
+                        <!-- Front (French) -->
+                        <div class="absolute inset-0 backface-hidden bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${badgeColor}">${item.type}</span>
+                                <i class="fa-solid fa-rotate text-xs text-white/40 group-hover:text-amber-300 transition"></i>
+                            </div>
+                            <div class="font-bold text-base sm:text-lg text-white leading-snug">${item.fr}</div>
+                            <div class="text-[11px] text-teal-200/70">Chạm để xem nghĩa →</div>
+                        </div>
+                        <!-- Back (Vietnamese) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-amber-400 text-slate-900 rounded-2xl p-4 flex flex-col justify-between shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-800/70">Nghĩa tiếng Việt</span>
+                                <i class="fa-solid fa-rotate text-xs text-slate-800/60"></i>
+                            </div>
+                            <div class="font-bold text-base sm:text-lg leading-snug">${item.vi}</div>
+                            <div class="text-xs font-medium text-slate-800/80 truncate">${item.fr}</div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function flipAllCards() {
+            allFlipped = !allFlipped;
+            document.querySelectorAll('.card-inner').forEach(el => {
+                if (allFlipped) el.classList.add('rotate-y-180');
+                else el.classList.remove('rotate-y-180');
+            });
+        }
+
+        function renderStructures() {
+            const container = document.getElementById('structures-list');
+            const structures = learningData[currentFrenchTopic].structures;
+
+            container.innerHTML = structures.map((st, index) => `
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-2.5 hover:bg-white/[0.13] transition">
+                    <div class="flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-900 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${index + 1}</span>
+                        <div>
+                            <div class="font-bold text-amber-200 text-sm sm:text-base">${st.formula}</div>
+                            <div class="text-xs sm:text-sm text-teal-100/80 mt-0.5">→ ${st.meaning}</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10 text-xs sm:text-sm space-y-1">
+                        <div class="text-white font-medium"><span class="text-teal-300 font-bold mr-1">Ví dụ:</span>${st.exampleFr}</div>
+                        ${st.exampleVi ? `<div class="text-slate-300 italic">(${st.exampleVi})</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderOutline() {
+            const container = document.getElementById('outline-container');
+            const outline = learningData[currentFrenchTopic].outline;
+
+            container.innerHTML = `
+                <div class="flex items-center gap-2 text-amber-300 font-bold text-base sm:text-lg mb-2">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>Dàn ý bài giới thiệu: ${learningData[currentFrenchTopic].title}</span>
+                </div>
+                <div class="space-y-3">
+                    ${outline.map(item => `
+                        <div class="bg-slate-950/35 border border-white/10 rounded-xl p-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-teal-500/25 text-teal-200 font-bold text-xs sm:text-sm shrink-0 sm:w-44">
+                                ${item.part}
+                            </span>
+                            <div class="text-sm text-white/95 leading-relaxed whitespace-pre-line">${item.content}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // --- 6. INITIALIZE ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVocabCards();
+            renderStructures();
+            renderOutline();
+        });
+    </script>
+</body>
+</html>
